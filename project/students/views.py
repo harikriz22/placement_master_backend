@@ -154,15 +154,11 @@ class StudentListCreateAPIView(APIView):
             )
 
         # Filter by eligibility
+        # Filter by eligibility
         if eligible is not None:
 
-            eligible_condition = (
-                Q(fee_completed=True)
-                & Q(project_completed=True)
-                & ~Q(course_status__in=[
-                    Student.CourseStatus.DROP,
-                    Student.CourseStatus.BATCHSWITCH_DROPPED
-                ])
+            eligible_condition = Q(
+                placement_status=Student.PlacementStatus.PLACEMENT_NEEDED
             )
 
             if eligible:

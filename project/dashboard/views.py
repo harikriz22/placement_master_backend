@@ -16,13 +16,8 @@ class DashboardAPIView(APIView):
 
             eligible=Count(
                 "id",
-                filter=(
-                    Q(fee_completed=True)
-                    & Q(project_completed=True)
-                    & ~Q(course_status__in=[
-                        Student.CourseStatus.DROP,
-                        Student.CourseStatus.BATCHSWITCH_DROPPED
-                    ])
+                filter=Q(
+                    placement_status=Student.PlacementStatus.PLACEMENT_NEEDED
                 )
             ),
 

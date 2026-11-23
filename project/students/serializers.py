@@ -26,12 +26,8 @@ class StudentSerializer(serializers.ModelSerializer):
     
     def get_eligible(self, obj):
         return (
-            obj.fee_completed
-            and obj.project_completed
-            and obj.course_status not in [
-                Student.CourseStatus.DROP,
-                Student.CourseStatus.BATCHSWITCH_DROPPED,
-            ]
+            obj.placement_status
+            == Student.PlacementStatus.PLACEMENT_NEEDED
         )
         
 
