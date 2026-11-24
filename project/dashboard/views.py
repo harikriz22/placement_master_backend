@@ -50,9 +50,18 @@ class DashboardAPIView(APIView):
             )
         )
 
-        dashboard_data["not_eligible"] = (
-            dashboard_data["enrolled"] - dashboard_data["eligible"]
-        )
+        dashboard_data["not_eligible"] = Student.objects.filter(
+            ~Q(
+                placement_status=Student.PlacementStatus.PLACEMENT_NEEDED
+            )
+            & ~Q(
+                placement_status=Student.PlacementStatus.PLACED
+            )
+            & ~Q(course_status__in=[
+                Student.CourseStatus.DROP,
+                Student.CourseStatus.BATCHSWITCH_DROPPED
+            ])
+        ).count()
 
         return Response(
             {
